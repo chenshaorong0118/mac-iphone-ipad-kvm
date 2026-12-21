@@ -58,4 +58,4 @@ bash start.command --demo
 
 [原生窗口](main.swift) · [触控处理](Surface.swift) · [串口通信](Serial.c) · [测试范围](docs/guide.zh-CN.md#验证范围) · [旧版 Web KVM](https://github.com/chenshaorong0118/skydive-iphone-ipad/tree/e6ecf1a769a6a861a40f206222f90f67875b515a)
 
-源自 [apple-hid-agent](https://github.com/chenshaorong0118/apple-hid-agent/tree/46b12e650a789ccecb799ad2d9f815b2070578d3)，采用 [AGPL-3.0-or-later](LICENSE) 许可。
+源自 [apple-hid-agent](https://github.com/chenshaorong0118/apple-hid-agent/tree/46b12e650a789ccecb799ad2d9f815b2070578d3)，采用 [GPL-3.0](LICENSE) 许可。

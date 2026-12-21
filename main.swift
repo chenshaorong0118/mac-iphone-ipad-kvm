@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: GPL-3.0-or-later
 import AppKit
 
 // Quartz exposes window geometry in points, measured from the top of the primary screen.

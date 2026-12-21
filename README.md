@@ -61,4 +61,4 @@ This also means **MacKVM cannot see a frozen picture or confirm which device is 
 
 [Native window](main.swift) · [Touch handling](Surface.swift) · [Serial transport](Serial.c) · [Test coverage](docs/guide.md#verification) · [Previous Web KVM](https://github.com/chenshaorong0118/skydive-iphone-ipad/tree/e6ecf1a769a6a861a40f206222f90f67875b515a)
 
-Derived from [apple-hid-agent](https://github.com/chenshaorong0118/apple-hid-agent/tree/46b12e650a789ccecb799ad2d9f815b2070578d3). Licensed under [AGPL-3.0-or-later](LICENSE).
+Derived from [apple-hid-agent](https://github.com/chenshaorong0118/apple-hid-agent/tree/46b12e650a789ccecb799ad2d9f815b2070578d3). Licensed under [GPL-3.0](LICENSE).
