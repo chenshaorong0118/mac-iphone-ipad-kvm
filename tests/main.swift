@@ -1,4 +1,5 @@
 import Foundation
+import CoreGraphics
 var slots = Slots<Int>()
 precondition(slots.update([77, 32, 31, 4, 5]))
 precondition(slots.update([32, 4]))

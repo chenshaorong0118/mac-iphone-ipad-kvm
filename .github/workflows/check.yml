@@ -20,3 +20,5 @@ jobs:
         run: |
           xcrun clang -dynamiclib Serial.c -o build/serial.dylib
           python3 tests/serial_test.py
+      - name: Check overlay against a local AppKit demo window
+        run: build/MacKVM --smoke

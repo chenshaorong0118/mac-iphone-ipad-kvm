@@ -12,8 +12,9 @@ func receiver(_ sample: NSWindow?, controls: NSWindow) -> Target? {
         guard let pid = w[kCGWindowOwnerPID as String] as? Int32,
               let wid = w[kCGWindowNumber as String] as? UInt32,
               let layer = w[kCGWindowLayer as String] as? Int, layer == 0,
-              let d = w[kCGWindowBounds as String] as? [String:CGFloat],
-              let x = d["X"], let y = d["Y"], let width = d["Width"], let height = d["Height"],
+              let d = w[kCGWindowBounds as String] as? [String:NSNumber],
+              let x = d["X"]?.doubleValue, let y = d["Y"]?.doubleValue,
+              let width = d["Width"]?.doubleValue, let height = d["Height"]?.doubleValue,
               width > 1, height > 1 else { continue }
         let r = CGRect(x:x, y:y, width:width, height:height)
         let own = pid == ProcessInfo.processInfo.processIdentifier
@@ -58,7 +59,7 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func applicationDidFinishLaunching(_ note: Notification) {
         let args = Array(CommandLine.arguments.dropFirst())
-        if args == ["--demo"] {
+        if args == ["--demo"] || args == ["--smoke"] {
             let s = NSWindow(contentRect:NSRect(x:0,y:0,width:330,height:520),
                              styleMask:[.titled,.resizable,.miniaturizable],backing:.buffered,defer:false)
             s.title = "离线测试 · 无设备输入"
@@ -146,6 +147,24 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let t = Timer(timeInterval:0.05,repeats:true) { [weak self] _ in self?.tick() }
         RunLoop.main.add(t,forMode:.common)
         timer = t
+        if args == ["--smoke"], let s = sample {
+            let v = NSScreen.main!.visibleFrame
+            s.setFrame(CGRect(x:v.maxX-350,y:v.minY+24,width:310,height:420),display:true)
+            DispatchQueue.main.asyncAfter(deadline:.now()+1) {
+                guard self.current != nil else { fputs("Demo window not found\n",stderr); exit(1) }
+                self.toggle()
+                guard self.armed && self.overlay.isVisible && self.overlay.frame == s.frame &&
+                      self.surface.bounds.size == s.frame.size else { exit(2) }
+                self.input([Finger(0,0.25,0.75)])
+                guard self.surface.dots.count == 1 else { exit(3) }
+                s.orderOut(nil)
+                DispatchQueue.main.asyncAfter(deadline:.now()+0.3) {
+                    guard !self.active && !self.overlay.isVisible && self.surface.dots.isEmpty else { exit(4) }
+                    print("Demo window tracking and release passed")
+                    exit(0)
+                }
+            }
+        }
     }
 
     var current: Target? { receiver(sample, controls:controls) }
