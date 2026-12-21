@@ -155,13 +155,21 @@ final class Controller: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 self.toggle()
                 guard self.armed && self.overlay.isVisible && self.overlay.frame == s.frame &&
                       self.surface.bounds.size == s.frame.size else { exit(2) }
-                self.input([Finger(0,0.25,0.75)])
-                guard self.surface.dots.count == 1 else { exit(3) }
-                s.orderOut(nil)
+                s.setFrameOrigin(NSPoint(x:s.frame.minX-12,y:s.frame.minY+10))
                 DispatchQueue.main.asyncAfter(deadline:.now()+0.3) {
-                    guard !self.active && !self.overlay.isVisible && self.surface.dots.isEmpty else { exit(4) }
-                    print("Demo window tracking and release passed")
-                    exit(0)
+                    guard self.armed && self.overlay.frame == s.frame else { exit(5) }
+                    let point = NSPoint(x:self.surface.bounds.width/4,y:self.surface.bounds.height/4)
+                    let event = NSEvent.mouseEvent(with:.leftMouseDown,location:point,modifierFlags:[.option],
+                        timestamp:0,windowNumber:self.overlay.windowNumber,context:nil,eventNumber:1,
+                        clickCount:1,pressure:1)!
+                    self.surface.mouseDown(with:event)
+                    guard snapshot(self.surface.dots) == "mt 0 2500 7500 1 7500 2500" else { exit(3) }
+                    s.orderOut(nil)
+                    DispatchQueue.main.asyncAfter(deadline:.now()+0.3) {
+                        guard !self.active && !self.overlay.isVisible && self.surface.dots.isEmpty else { exit(4) }
+                        print("Demo window tracking, Option-drag and release passed")
+                        exit(0)
+                    }
                 }
             }
         }
