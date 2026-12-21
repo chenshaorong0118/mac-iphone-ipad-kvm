@@ -1,8 +1,8 @@
-# MacKVM
+# Skydive for iPhone & iPad — 用 Mac 原生投屏和多指手势控制手机与平板
 
-**用 Mac 的鼠标和触控板操作 iPhone 或 iPad。** 苹果原生 AirPlay 接收器负责显示画面。MacKVM 在画面上覆盖透明触控层，通过 ESP32-S3 把点击、拖动和多指动作发回设备。
+**MacKVM** 是一个独立开发的 macOS 项目。苹果原生 AirPlay 接收器显示 iPhone 或 iPad 的画面，透明触控层接收鼠标和触控板输入，再由 ESP32-S3 通过蓝牙 HID 把触点发给设备。
 
-[English](README.md) · [安装与排错](docs/guide.zh-CN.md) · [ESP32 固件](firmware/ihidcore_hub/ihidcore_hub.ino) · [macOS 自动测试](https://github.com/chenshaorong0118/mac-iphone-ipad-kvm/actions/workflows/check.yml)
+[English](README.md) · [安装与排错](docs/guide.zh-CN.md) · [ESP32 固件](firmware/ihidcore_hub/ihidcore_hub.ino) · [macOS 自动测试](https://github.com/chenshaorong0118/skydive-iphone-ipad/actions/workflows/check.yml)
 
 ```text
  iPhone / iPad ─────── AirPlay 屏幕镜像 ───────▶ Mac
@@ -19,8 +19,8 @@
 只需一台装有 Xcode 命令行工具的 Mac。无需连接手机或开发板。
 
 ```bash
-git clone https://github.com/chenshaorong0118/mac-iphone-ipad-kvm.git
-cd mac-iphone-ipad-kvm
+git clone https://github.com/chenshaorong0118/skydive-iphone-ipad.git
+cd skydive-iphone-ipad
 bash start.command --demo
 ```
 
@@ -41,7 +41,12 @@ bash start.command --demo
 - **鼠标**　点击、长按、拖动。按住 Option 拖动可模拟以画面中心为轴的双指缩放和旋转。
 - **触控板**　按手指在触控板上的位置映射到画面，最多跟踪五指。抬起其中一指，其他手指可以继续拖动。部分手势可能被 macOS 接管。
 - **文字和按键**　发送单行中文等 Unicode 文字，或使用主屏、返回、退格和回车。
-- **Skydive 等电脑操作助手**　可以尝试鼠标模式。应用失焦会暂停控制。独立多指输入来自实体触控板。
+
+## Skydive 怎么操作 iPhone 或 iPad？
+
+可以先让 Skydive 尝试和人一样使用鼠标。以预览模式启动 MacKVM，校准投屏范围，选择 **鼠标 / Skydive** 并启用控制。让助手点击绿框中的指定位置，观察 Mac 上是否出现触点。预览不会操作手机。要让设备接收输入，需以[串口模式](docs/guide.zh-CN.md#连接设备)重新启动、校准并启用控制。
+
+这是非官方实验项目，未接入 Skydive 专用 API。MacKVM 失去焦点会暂停控制，独立多指输入来自实体触控板。
 
 ## MacKVM 能看到我的屏幕吗？
 
@@ -51,6 +56,6 @@ bash start.command --demo
 
 ## 项目入口
 
-[原生窗口](main.swift) · [触控处理](Surface.swift) · [串口通信](Serial.c) · [测试范围](docs/guide.zh-CN.md#验证范围) · [旧版 Web KVM](https://github.com/chenshaorong0118/mac-iphone-ipad-kvm/tree/e6ecf1a769a6a861a40f206222f90f67875b515a)
+[原生窗口](main.swift) · [触控处理](Surface.swift) · [串口通信](Serial.c) · [测试范围](docs/guide.zh-CN.md#验证范围) · [旧版 Web KVM](https://github.com/chenshaorong0118/skydive-iphone-ipad/tree/e6ecf1a769a6a861a40f206222f90f67875b515a)
 
 源自 [apple-hid-agent](https://github.com/chenshaorong0118/apple-hid-agent/tree/46b12e650a789ccecb799ad2d9f815b2070578d3)，采用 [AGPL-3.0-or-later](LICENSE) 许可。

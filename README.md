@@ -1,8 +1,8 @@
-# MacKVM
+# Skydive for iPhone & iPad — Native Mac Multi-Touch Control
 
-**Control an iPhone or iPad from a Mac with a mouse or trackpad.** Apple’s AirPlay Receiver displays the screen. MacKVM places a transparent input layer over the picture and sends touches through an ESP32-S3.
+**MacKVM** is an independent macOS project for controlling an iPhone or iPad from a Mac. Apple’s AirPlay Receiver displays the screen. A transparent overlay maps mouse and trackpad input to Bluetooth HID touch reports sent by an ESP32-S3.
 
-[简体中文](README.zh-CN.md) · [Setup & troubleshooting](docs/guide.md) · [Firmware](firmware/ihidcore_hub/ihidcore_hub.ino) · [macOS tests](https://github.com/chenshaorong0118/mac-iphone-ipad-kvm/actions/workflows/check.yml)
+[简体中文](README.zh-CN.md) · [Setup & troubleshooting](docs/guide.md) · [Firmware](firmware/ihidcore_hub/ihidcore_hub.ino) · [macOS tests](https://github.com/chenshaorong0118/skydive-iphone-ipad/actions/workflows/check.yml)
 
 ```text
                      screen mirroring
@@ -20,8 +20,8 @@
 On a Mac with Xcode Command Line Tools, run
 
 ```bash
-git clone https://github.com/chenshaorong0118/mac-iphone-ipad-kvm.git
-cd mac-iphone-ipad-kvm
+git clone https://github.com/chenshaorong0118/skydive-iphone-ipad.git
+cd skydive-iphone-ipad
 bash start.command --demo
 ```
 
@@ -44,7 +44,12 @@ Replace the example port with the one on your Mac. **Preview never sends input.*
 - **Mouse** — click, hold or drag. Option-drag simulates a symmetric two-finger pinch or rotation.
 - **Trackpad** — map up to five individual finger positions to the image. One finger can stay down while another lifts. macOS may intercept system gestures.
 - **Keyboard** — send a line of Unicode text or use Home, Back, Backspace and Return.
-- **Computer use** — Skydive and similar agents can try mouse mode. Focus changes pause control. Independent finger positions come from the physical trackpad.
+
+## How would Skydive control an iPhone or iPad?
+
+Skydive can try the same mouse interface you use. Start MacKVM in preview mode, align the green outline with the mirrored image, then select **鼠标 / Skydive** and enable control. Ask the agent to click a point inside the outline. In preview, look for a dot on the Mac. No input reaches the device until you restart in [serial mode](docs/guide.md#connect-a-device), recalibrate and enable control.
+
+This is an unofficial experiment. MacKVM exposes no Skydive-specific API. Switching focus pauses control, and individual trackpad contacts require a physical trackpad.
 
 ## Where do the pixels go?
 
@@ -54,6 +59,6 @@ This also means **MacKVM cannot see a frozen picture or confirm which device is 
 
 ## Project links
 
-[Native window](main.swift) · [Touch handling](Surface.swift) · [Serial transport](Serial.c) · [Test coverage](docs/guide.md#verification) · [Previous Web KVM](https://github.com/chenshaorong0118/mac-iphone-ipad-kvm/tree/e6ecf1a769a6a861a40f206222f90f67875b515a)
+[Native window](main.swift) · [Touch handling](Surface.swift) · [Serial transport](Serial.c) · [Test coverage](docs/guide.md#verification) · [Previous Web KVM](https://github.com/chenshaorong0118/skydive-iphone-ipad/tree/e6ecf1a769a6a861a40f206222f90f67875b515a)
 
 Derived from [apple-hid-agent](https://github.com/chenshaorong0118/apple-hid-agent/tree/46b12e650a789ccecb799ad2d9f815b2070578d3). Licensed under [AGPL-3.0-or-later](LICENSE).
