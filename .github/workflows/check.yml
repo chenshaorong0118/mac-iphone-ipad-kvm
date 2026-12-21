@@ -1,4 +1,4 @@
-name: MacKVM
+name: MacKVM Native
 on: [push, pull_request]
 permissions:
   contents: read
@@ -8,9 +8,15 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Compile native trackpad window
+      - name: Compile native overlay
         run: |
           bash -n start.command
-          xcrun swiftc -swift-version 5 main.swift -o /tmp/MacKVM
-      - name: Test frame and input protocol
-        run: python3 -m unittest -v
+          bash build.sh
+      - name: Test touch IDs, calibration, coordinates and backpressure
+        run: |
+          xcrun swiftc -swift-version 5 Core.swift tests/main.swift -o build/tests
+          build/tests
+      - name: Exercise tagged USB protocol against a pseudo-terminal
+        run: |
+          xcrun clang -dynamiclib Serial.c -o build/serial.dylib
+          python3 tests/serial_test.py
