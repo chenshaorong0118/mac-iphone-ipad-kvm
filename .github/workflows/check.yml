@@ -1,0 +1,16 @@
+name: MacKVM
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile native trackpad window
+        run: |
+          bash -n start.command
+          xcrun swiftc -swift-version 5 main.swift -o /tmp/MacKVM
+      - name: Test frame and input protocol
+        run: python3 -m unittest -v
